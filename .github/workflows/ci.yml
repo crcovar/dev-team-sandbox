@@ -1,0 +1,21 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "ok"
+  flaky:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail the first attempt when FLAKY exists
+        run: |
+          if [ -f FLAKY ] && [ "${{ github.run_attempt }}" = "1" ]; then
+            echo "first attempt fails on purpose"; exit 1
+          fi
+          echo "ok (attempt ${{ github.run_attempt }})"
