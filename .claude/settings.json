@@ -1,6 +1,0 @@
-{
-  "extraKnownMarketplaces": {
-    "covar": { "source": { "source": "github", "repo": "crcovar/covar-dev-team" } }
-  },
-  "enabledPlugins": { "covar-dev-team@covar": true }
-}
